@@ -80,4 +80,4 @@ The code-base has been reused in so many campaigns that BrowserSnatch is treated
 
 ---
 
-*Maintained by the cybersecurity community. Contributions welcome, see [Contributing](Contributing). This wiki is affiliated with tools Author himself.*
+*Contributions are welcome, see [Contributing](Contributing). This wiki is affiliated with tools Author himself.*
