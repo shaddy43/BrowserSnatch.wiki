@@ -19,8 +19,6 @@ The tool is written almost entirely in C/C++ for speed and to minimize external 
 | Target OS | Windows x86 / x64 |
 | Versions | Up to V2.2 (latest release Mar 12, 2025); 5 releases |
 | License | MIT |
-| Stars / Forks | ~322 / ~49 (at time of writing) |
-| Acknowledged deps | BrowserStealer (SaulBerrenson), Chrome App-Bound decryption PoC (snovvcrash / xaitax), 0x00sec |
 
 ---
 
@@ -35,7 +33,7 @@ The tool is written almost entirely in C/C++ for speed and to minimize external 
 | 5 | Snatch history | Low | Reads `History` SQLite DB across all supported browsers |
 | 6 | Greed mode | Medium | Snatches everything from every browser into a single consolidated stealer database |
 | 7 | Recalibrate mode | N/A | Fallback routine when password/cookie extraction fails |
-| 8 | Service / persistence | N/A | Persistence install routine (`-service`) |
+| 8 | Service | N/A | Run as service to decrypt app-bound passwords & cookies (`-service`) |
 
 See [Behavioral Detections](Behavioral-Detections) for the full command-line reference.
 
@@ -68,9 +66,9 @@ Release artifacts:
 
 ## Why it matters to defenders
 
-- **Credential theft at scale** — a single run can harvest passwords and session cookies from dozens of browsers.
-- **Session-cookie replay (T1539)** — stolen cookies enable account takeover that bypasses MFA. Treat any cookie-store exfiltration as an ATO precursor and force session invalidation.
-- **App-bound decryption** — the tool keeps pace with Chrome's v20 app-bound cookie encryption, so "we're on the latest Chrome" is not mitigation.
-- **Persistence + masquerading** — beyond collection, observed variants establish scheduled-task persistence and masquerade as legitimate browser binaries (see [IOCs](Indicators-of-Compromise)).
+- **Credential theft at scale**: a single run can harvest passwords and session cookies from dozens of browsers.
+- **Session-cookie replay (T1539)**: stolen cookies enable account takeover that bypasses MFA. Treat any cookie-store exfiltration as an ATO precursor and force session invalidation.
+- **App-bound decryption**: the tool keeps pace with Chrome's v20 app-bound cookie encryption, so "we're on the latest Chrome" is not mitigation.
+- **Masquerading**: beyond collection, observed variants establish scheduled-task system privilege and masquerade as legitimate browser binaries (see [IOCs](Indicators-of-Compromise)).
 
 Continue to → [MITRE ATT&CK Mapping](MITRE-ATTACK-Mapping)

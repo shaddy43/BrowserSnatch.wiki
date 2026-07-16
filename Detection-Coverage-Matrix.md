@@ -16,7 +16,7 @@ Maps each observable behavior to the detections that cover it, the telemetry req
 | DPAPI / AES-GCM decryption | T1140 | [Behavioral](Behavioral-Detections#api--technique-indicators) | API telemetry / EDR | Low–Med |
 | Exfiltration of stealer DB | T1041 | [IOCs — Network](Indicators-of-Compromise#network-iocs) | Network (Sysmon 3, proxy, NetFlow) | Low (variant-dependent) |
 
-\* Confidence depends on tuning — see the [flag tuning note](Behavioral-Detections#tuning-note).
+\* Confidence depends on tuning, see the [flag tuning note](Behavioral-Detections#tuning-note).
 
 ---
 
@@ -26,7 +26,7 @@ To get full coverage, ensure the following are enabled:
 
 - **Process creation with command line** — Sysmon Event ID 1, or Windows Security 4688 with command-line auditing enabled (`Include command line in process creation events` GPO), or EDR process telemetry.
 - **File create / file access** — Sysmon Event ID 11 (create) and 23/26 (delete); Windows 4663 requires SACLs on the target files.
-- **Process image signature fields** — Sysmon config with `<HashAlgorithms>` and signature capture, or EDR that records signer/signature status (needed for [9.5](Sigma-Rules#95--browsersnatch-masquerading-as-a-browser-binary)).
+- **Process image signature fields** — Sysmon config with `<HashAlgorithms>` and signature capture, or EDR that records signer/signature status (paired with [9.5](Sigma-Rules#95--browsersnatch-masquerading-as-a-browser-binary), high confidence).
 - **Scheduled task auditing** — Windows Security 4698/4699 (enable "Audit Other Object Access Events"), plus the TaskScheduler Operational log (106/141).
 - **Network connection** — Sysmon Event ID 3 and/or proxy/DNS logs for the exfil hunts.
 
@@ -34,7 +34,7 @@ To get full coverage, ensure the following are enabled:
 
 ## Deployment priority
 
-If you can only deploy a few detections first, start with the **Very High** confidence items — they have near-zero false positives:
+If you can only deploy a few detections first, start with the **Very High** confidence items, they have near-zero false positives:
 
 1. [Sigma 9.4 — Public NTUSER.dat](Sigma-Rules#94--anomalous-ntuserdat-dropped-in-public-profile)
 2. [Sigma 9.6 — Scheduled task author `shaddy43`](Sigma-Rules#96--scheduled-task-persistence-author-shaddy43)

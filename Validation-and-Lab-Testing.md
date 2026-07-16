@@ -1,6 +1,6 @@
 # Validation & Lab Testing
 
-Detections should be validated before you trust production alerts. This page describes how to safely confirm the rules fire — and how to confirm the tool-specific artifacts (which were sourced from observed behavior) match what you see in your own environment.
+Detections should be validated before you trust production alerts. This page describes how to safely confirm the rules fire and how to confirm the tool-specific artifacts (which were sourced from observed behavior) match what you see in your own environment.
 
 > ⚠️ **Only run the tool in an isolated lab.** Never execute BrowserSnatch on a production host, a machine with real credentials, or a network you don't own. Use a disposable VM with snapshots.
 
@@ -55,6 +55,6 @@ After validation, baseline for a week and review:
 
 ## Purple-team exercise idea
 
-Run a scripted sequence — execute → snatch → stage `NTUSER.dat` → drop masquerade copy → register scheduled task — then confirm each step produces the mapped detection and that your analysts can reconstruct the chain from alerts alone. Use the [Coverage Matrix](Detection-Coverage-Matrix) as the scorecard.
+Run a scripted sequence — execute → snatch → stage `NTUSER.dat` → drop masquerade copy → register scheduled task, then confirm each step produces the mapped detection and that your analysts can reconstruct the chain from alerts alone. Use the [Coverage Matrix](Detection-Coverage-Matrix) as the scorecard.
 
 Continue to → [Contributing](Contributing)

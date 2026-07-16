@@ -63,7 +63,7 @@ DeviceFileEvents
 | order by Timestamp desc
 ```
 
-> This is one of the highest-signal, lowest-noise hunts in the set — a hit here rarely needs corroboration.
+> This is one of the highest-signal, lowest-noise hunts in the set, a hit here rarely needs corroboration.
 
 ---
 
@@ -71,23 +71,19 @@ DeviceFileEvents
 
 ```kql
 DeviceProcessEvents
-| where FileName in~ ("chrome.exe","msedge.exe","brave.exe")
-| where not (FolderPath has_any (
-    @"\Program Files\Google\Chrome\",
-    @"\Program Files (x86)\Google\Chrome\",
-    @"\Program Files\Microsoft\Edge\",
-    @"\Program Files (x86)\Microsoft\Edge\",
-    @"\Program Files\BraveSoftware\"))
-    or InitiatingProcessTokenElevation == "TokenElevationTypeFull"
-| extend VendorInfo = tostring(ProcessVersionInfoCompanyName)
-| where VendorInfo !has "Google" and VendorInfo !has "Microsoft"
-      and VendorInfo !has "Brave"
-| project Timestamp, DeviceName, FileName, FolderPath, VendorInfo,
-          SHA256, ProcessCommandLine
+| where FileName in~ ("chrome.exe", "msedge.exe", "brave.exe")
+| where FolderPath has_any (
+    @"\Google\Chrome\chrome.exe",
+    @"\Microsoft\Edge\msedge.exe",
+    @"\BraveSoftware\Brave-Browser\brave.exe")
+| where FolderPath !has @"\Application\"
+| project Timestamp, DeviceName, AccountName, FileName, FolderPath,
+          ProcessVersionInfoCompanyName, SHA256,
+          InitiatingProcessFileName, ProcessCommandLine
 | order by Timestamp desc
 ```
 
-> Pair with a certificate/signature check where available. A `chrome.exe` with a blank or mismatched `CompanyName` running from `C:\Users\Public\` or a temp path is high-confidence masquerading.
+> BrowserSnatch masquerade browser binaries by copying itself in the parent directory of original browser binary path. Pair it with a certificate/signature check where available. A `chrome.exe` with a blank or mismatched `CompanyName` running from any non-standard path is high-confidence masquerading.
 
 ---
 

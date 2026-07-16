@@ -9,7 +9,6 @@ Behavioral signals survive recompilation and obfuscation better than file hashes
 ```
 BrowserSnatch.exe                        ← Default: snatch all passwords + cookies
 BrowserSnatch.exe -h                     ← Help menu (recon / staging indicator)
-BrowserSnatch.exe -console-mode          ← Interactive console
 BrowserSnatch.exe -pass                  ← Passwords from every browser
 BrowserSnatch.exe -pass -c               ← Passwords, Chromium only
 BrowserSnatch.exe -pass -g               ← Passwords, Gecko only
@@ -21,7 +20,7 @@ BrowserSnatch.exe -bookmarks             ← Bookmarks from every browser
 BrowserSnatch.exe -history               ← History from every browser
 BrowserSnatch.exe -greed                 ← Snatch EVERYTHING → single stealer DB
 BrowserSnatch.exe -recalibrate           ← Fallback when extraction fails
-BrowserSnatch.exe -service               ← Service / persistence install routine
+BrowserSnatch.exe -service               ← Service / gain system privilege
 ```
 
 > **High-confidence CommandLine IOC.** The presence of any of `-pass`, `-cookies`, `-app-bound-decryption`, `-bookmarks`, `-history`, `-greed`, `-recalibrate`, or `-service` is a strong single-signal detection. `-app-bound-decryption`, `-greed`, and `-service` are the highest-severity flags (admin-context decryption, full collection, and persistence respectively).
@@ -45,7 +44,7 @@ BrowserSnatch.exe -service               ← Service / persistence install routi
 | **File written to `C:\Users\Public\NTUSER.dat`** | Drop of a file that never legitimately holds a live hive here | Staging / Persistence |
 | **Self-copy into browser paths as a browser name** | Copies itself as `chrome.exe` / `msedge.exe` / `brave.exe` in Program Files | Masquerading (T1036.005) |
 | **Scheduled task created/deleted, Author = `shaddy43`** | Persistence via Task Scheduler; author string is hard-coded | Persistence (T1053.005) |
-| **Service install routine (`-service`)** | Registers BrowserSnatch to run persistently | Persistence |
+| **Service install routine (`-service`)** | Gain System level privileges | Privilege Escalation |
 
 ---
 
@@ -59,7 +58,7 @@ BrowserSnatch.exe -service               ← Service / persistence install routi
 | 11 | Sysmon | File created | Stealer DB / copied store / `C:\Users\Public\NTUSER.dat` / self-copy as browser name |
 | 10 | Sysmon | Process access | Non-browser process accessing browser process/profile |
 | 1 / 4688 | Sysmon / Security | Process creation | `schtasks.exe` create/delete, or browser exe launched from a non-standard path |
-| 4698 / 4699 | Security | Scheduled task created / deleted | Task with `<Author>shaddy43</Author>` — persistence create then cleanup |
+| 4698 / 4699 | Security | Scheduled task created / deleted | Task with `<Author>shaddy43</Author>` privilege escalation then cleanup |
 | 106 / 141 | TaskScheduler/Operational | Task registered / deleted | Corroborates 4698/4699; capture task name and author |
 | 3 | Sysmon | Network connection | Post-snatch exfiltration of stealer DB (if staged) |
 

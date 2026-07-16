@@ -1,6 +1,6 @@
 # Indicators of Compromise (IOCs)
 
-IOCs are grouped by fidelity. **Tier 1** indicators are near-zero-false-positive and hard-coded into observed variants — prioritize these. **Tier 2** are behavioral/contextual and best used in combination.
+IOCs are grouped by fidelity. **Tier 1** indicators are near-zero-false-positive and hard-coded into observed variants, prioritize these. **Tier 2** are behavioral/contextual and best used in combination.
 
 ---
 
@@ -12,10 +12,10 @@ IOCs are grouped by fidelity. **Tier 1** indicators are near-zero-false-positive
 | String `BrowserSnatch` | Binary string | Project name; definitive on its own. |
 | String `NTUSER.dat` (as a **write** target) | Binary string | A binary that *writes* `NTUSER.dat` (rather than only reading the user hive) is anomalous. |
 | File: `C:\Users\Public\NTUSER.dat` | Dropped file | A file named `NTUSER.dat` should **never** exist in `C:\Users\Public\`. Any create/write here is a strong single IOC (staging/marker — T1074.001). |
-| `chrome.exe` / `msedge.exe` / `brave.exe` that is unsigned or wrong-signer | Masquerade copy | Self-copy into browser install paths using a legitimate browser filename (T1036.005). Detect via signature/hash mismatch. |
+| `chrome.exe` / `msedge.exe` / `brave.exe` that is unsigned or wrong-signed | Masquerade copy | Self-copy into browser install paths using a legitimate browser filename (T1036.005). Detect via signature/hash mismatch and path anomalies. BrowserSnatch copies itself to the parent directory of these default browser paths |
 | Scheduled task with `<Author>shaddy43</Author>` | Persistence | Task created (sometimes later deleted). Author string is tool-specific (T1053.005). |
 
-> **Signed-binary check.** Legitimate `chrome.exe`, `msedge.exe`, and `brave.exe` are Authenticode-signed by **Google LLC**, **Microsoft Corporation**, and **Brave Software, Inc.** respectively. A process image with one of these names that is unsigned, self-signed, or signed by the wrong vendor — especially from a non-default path — is high-confidence masquerading.
+> **Signed-binary check.** Legitimate `chrome.exe`, `msedge.exe`, and `brave.exe` are Authenticode-signed by **Google LLC**, **Microsoft Corporation**, and **Brave Software, Inc.** respectively. A process image with one of these names that is unsigned, self-signed, or signed by the wrong vendor, especially from a non-default path is high-confidence masquerading.
 
 ---
 
@@ -52,8 +52,8 @@ Access to these by a **non-browser** process is a strong signal (see [Sigma 9.2]
 
 | Artifact / path | Type | Notes |
 |-----------------|------|-------|
-| `C:\Users\Public\NTUSER.dat` | Dropped file | No legitimate use in this location — strong single IOC |
-| `...\Program Files\...\chrome.exe`<br>`...\Program Files\...\msedge.exe`<br>`...\Program Files (x86)\...\brave.exe` | Masquerade copy | Self-copy as a legit browser name; detect via signature/hash mismatch |
+| `C:\Users\Public\NTUSER.dat` | Dropped file | No legitimate use in this location: strong single IOC |
+| `...\Program Files\...\chrome.exe`<br>`...\Program Files\...\msedge.exe`<br>`...\Program Files (x86)\...\brave.exe` | Masquerade copy | Self-copy as a legit browser name; detect via signature/hash mismatch and path anomaly (copied in parent directory of real binary path) |
 | Scheduled-task registration | Persistence | Task XML `<Author>shaddy43</Author>`; may be created then deleted |
 | Consolidated **stealer database** | Output | Aggregated exfil-ready output (greed mode) |
 | SQLite copies of browser stores in non-browser paths | Output | Duplicate of `Login Data`/`Cookies` outside the profile dir |

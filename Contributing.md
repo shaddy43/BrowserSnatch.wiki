@@ -26,7 +26,6 @@ This wiki is a community defensive resource. Contributions that improve detectio
 
 ## How to contribute
 
-### If this wiki lives in a GitHub repo's Wiki
 GitHub Wikis are backed by a git repo. You can clone and submit changes:
 
 ```bash
@@ -70,6 +69,6 @@ level: <low | medium | high | critical>
 
 ## Maintainers & disclaimer
 
-This wiki is maintained by the cybersecurity community and is **not affiliated with the tool's author**. All content is provided for authorized detection-engineering, threat-hunting, and research use. See the [Home](Home) page for scope.
+This wiki is maintained by the tool's **author** and cybersecurity community is encouraged to contribute. All content is provided for authorized detection-engineering, threat-hunting, and research use. See the [Home](Home) page for scope.
 
 Thanks for helping defenders keep pace. 🛡️

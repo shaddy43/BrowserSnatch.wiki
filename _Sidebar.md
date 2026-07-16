@@ -10,7 +10,7 @@
 
 **Detection Rules**
 - [Sigma Rules](Sigma-Rules)
-- [YARA Rule](YARA-Rule)
+- [YARA Rules](YARA-Rule)
 - [Hunting Queries](Hunting-Queries)
 - [Coverage Matrix](Detection-Coverage-Matrix)
 

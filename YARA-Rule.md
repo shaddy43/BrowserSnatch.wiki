@@ -6,7 +6,7 @@ A single YARA rule for identifying BrowserSnatch binaries on disk or in memory. 
 rule BrowserSnatch_Stealer {
     meta:
         description = "Detects the BrowserSnatch browser data extraction tool"
-        author      = "Community / Threat Intelligence"
+        author      = "shaddy43"
         date        = "2026-07-15"
         reference   = "https://github.com/shaddy43/BrowserSnatch"
         mitre_attack = "T1555.003"
@@ -49,10 +49,10 @@ rule BrowserSnatch_Stealer {
 
 ## Notes
 
-- **PE gate + size** — `uint16(0) == 0x5A4D` limits matching to Windows PE files; `< 5MB` reflects the tool's small standalone footprint. Adjust the size ceiling if you expect packed/bundled variants.
-- **Memory scanning** — the rule works with `yara -p` process scanning or memory-forensics workflows (e.g., Volatility `yarascan`); the `ascii wide` modifiers cover both narrow and wide string storage.
-- **Tuning down false positives** — if `snatch`/`stealer` cause noise in your corpus, drop `$g*`-only branches and rely on `$h2`, `$h1 + $h3`, or `3 of ($s*)`.
-- **Hash IOCs** — deliberately omitted; open-source builds produce unstable hashes. Prefer these strings.
+- **PE gate + size**: `uint16(0) == 0x5A4D` limits matching to Windows PE files; `< 5MB` reflects the tool's small standalone footprint. Adjust the size ceiling if you expect packed/bundled variants.
+- **Memory scanning**: the rule works with `yara -p` process scanning or memory-forensics workflows (e.g., Volatility `yarascan`); the `ascii wide` modifiers cover both narrow and wide string storage.
+- **Tuning down false positives**: if `snatch`/`stealer` cause noise in your corpus, drop `$g*`-only branches and rely on `$h2`, `$h1 + $h3`, or `3 of ($s*)`.
+- **Hash IOCs**: deliberately omitted; open-source builds produce unstable hashes. Prefer these strings.
 
 ## Testing the rule
 

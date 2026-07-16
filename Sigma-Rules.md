@@ -17,11 +17,11 @@ Six deployable [Sigma](https://github.com/SigmaHQ/sigma) detections covering exe
 ```yaml
 title: BrowserSnatch Browser Credential Stealer Execution
 id: e1f2a3b4-c5d6-7890-abcd-ef1234567890
-status: experimental
+status: stable
 description: Detects execution of the BrowserSnatch browser data extraction tool
 references:
   - https://github.com/shaddy43/BrowserSnatch
-author: Community / Threat Intelligence
+author: shaddy43
 date: 2026/07/15
 tags:
   - attack.credential_access
@@ -67,9 +67,10 @@ title: Suspicious Access to Browser Credential and Cookie Stores
 id: f2a3b4c5-d6e7-8901-bcde-f12345678901
 status: stable
 description: Detects non-browser processes reading Chromium/Gecko credential stores
+comments: Windows Security 4663 (object access) with a SACL set on the target files, and "Audit File System" enabled.
 references:
   - https://attack.mitre.org/techniques/T1555/003/
-author: Community / Threat Intelligence
+author: shaddy43
 date: 2026/07/15
 tags:
   - attack.credential_access
@@ -110,7 +111,7 @@ title: Browser Store Copy or Stealer DB Created Outside Profile Path
 id: a3b4c5d6-e7f8-9012-cdef-123456789012
 status: experimental
 description: Detects copies of browser stores or aggregated stealer DBs in user-writable paths
-author: Community / Threat Intelligence
+author: shaddy43
 date: 2026/07/15
 tags:
   - attack.credential_access
@@ -145,12 +146,12 @@ level: high
 ```yaml
 title: NTUSER.dat Created in Public Profile Directory
 id: b4c5d6e7-f8a9-0123-defa-234567890123
-status: experimental
+status: stable
 description: A file named NTUSER.dat in C:\Users\Public is never legitimate;
-  characteristic of BrowserSnatch staging behaviour
+  characteristic of BrowserSnatch staging/collection behaviour
 references:
   - https://github.com/shaddy43/BrowserSnatch
-author: Community / Threat Intelligence
+author: shaddy43
 date: 2026/07/15
 tags:
   - attack.credential_access
@@ -164,7 +165,7 @@ detection:
     TargetFilename|endswith: '\Users\Public\NTUSER.dat'
   condition: selection
 falsepositives:
-  - Practically none — this path/name combination has no legitimate use
+  - Practically none. This path/name combination has no legitimate use
 level: high
 ```
 
@@ -173,13 +174,20 @@ level: high
 ## 9.5 — BrowserSnatch masquerading as a browser binary
 
 ```yaml
-title: Self-Copy Masquerading as chrome.exe / msedge.exe / brave.exe
-id: c5d6e7f8-a9b0-1234-efab-345678901234
+title: BrowserSnatch Masquerade via Parent-Directory Path Anomaly
+id: e7f8a9b0-c1d2-3456-abcd-56789012abcd
 status: experimental
-description: Detects a binary copied into browser install paths using a
-  legitimate browser filename but lacking the expected vendor signature
-author: Community / Threat Intelligence
-date: 2026/07/15
+description: >
+  Detects BrowserSnatch masquerading as a legitimate browser by copying itself
+  into the PARENT of the real install directory, using the genuine browser
+  filename. Legitimate chrome.exe / msedge.exe / brave.exe always execute from
+  an 'Application\' subfolder (Chrome/Edge) or the versioned Application path
+  (Brave); execution directly from the parent folder is anomalous and specific to BrowserSnatch.
+references:
+  - https://github.com/shaddy43/BrowserSnatch
+  - https://attack.mitre.org/techniques/T1036/005/
+author: shaddy43
+date: 2026/07/17
 tags:
   - attack.defense_evasion
   - attack.t1036.005
@@ -187,25 +195,27 @@ logsource:
   category: process_creation
   product: windows
 detection:
-  selection:
+  selection_img:
     Image|endswith:
       - '\chrome.exe'
       - '\msedge.exe'
       - '\brave.exe'
-  filter_signed:
-    Signed: 'true'
-    SignatureStatus: 'Valid'
-    Signature:
-      - 'Google LLC'
-      - 'Microsoft Corporation'
-      - 'Brave Software, Inc.'
-  condition: selection and not filter_signed
+  # Anomalous: the exe sits directly in the browser root, NOT under Application\
+  selection_bad_path:
+    Image|endswith:
+      - '\Google\Chrome\chrome.exe'
+      - '\Microsoft\Edge\msedge.exe'
+      - '\BraveSoftware\Brave-Browser\brave.exe'
+  # Belt-and-suspenders: explicitly clear the known-good Application\ paths
+  filter_legit:
+    Image|contains: '\Application\'
+  condition: selection_img and selection_bad_path and not filter_legit
 falsepositives:
-  - Portable/dev browser builds; nightly channels with atypical signers
+  - Portable or non-standard browser repackaging that flattens the install tree (rare)
 level: high
 ```
 
-> Requires signature fields in process-creation telemetry (Sysmon Event ID 1 with `Signed`/`Signature`/`SignatureStatus`, or EDR equivalent).
+> Can be extended to other browsers as well. BrowserSnatch only decrypts app-bound data from these 3 browsers.
 
 ---
 
@@ -217,7 +227,7 @@ id: d6e7f8a9-b0c1-2345-fabc-456789012345
 status: stable
 description: Detects Task Scheduler persistence tied to the BrowserSnatch
   author handle shaddy43, or via schtasks referencing the tool
-author: Community / Threat Intelligence
+author: shaddy43
 date: 2026/07/15
 tags:
   - attack.persistence
@@ -240,7 +250,7 @@ detection:
       - 'shaddy43'
   condition: selection_eventlog or selection_cmdline
 falsepositives:
-  - None expected — author handle is specific to this tool
+  - None expected, author handle is specific to this tool
 level: high
 ```
 
