@@ -8,7 +8,7 @@ rule BrowserSnatch_Stealer {
         description = "Detects the BrowserSnatch browser data extraction tool"
         author      = "shaddy43"
         date        = "2026-07-15"
-        reference   = "https://github.com/shaddy43/BrowserSnatch"
+        reference   = "https://git.shaddy43.com/shaddy43/BrowserSnatch"
         mitre_attack = "T1555.003"
         severity    = "Critical"
     strings:

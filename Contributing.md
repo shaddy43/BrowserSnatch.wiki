@@ -56,7 +56,7 @@ id: <new UUID>
 status: experimental        # experimental | test | stable
 description: <what it detects and why>
 references:
-  - https://github.com/shaddy43/BrowserSnatch
+  - https://git.shaddy43.com/shaddy43/BrowserSnatch
 author: <your handle or "Community">
 date: <YYYY/MM/DD>
 tags:

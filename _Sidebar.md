@@ -19,4 +19,4 @@
 - [Contributing](Contributing)
 
 ---
-[Source repo ↗](https://github.com/shaddy43/BrowserSnatch)
+[Source repo ↗](https://git.shaddy43.com/shaddy43/BrowserSnatch)

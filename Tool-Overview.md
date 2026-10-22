@@ -4,7 +4,7 @@ BrowserSnatch is an open-source offensive-security tool designed to "snatch" sen
 
 The tool is written almost entirely in C/C++ for speed and to minimize external dependencies, producing a small standalone executable. It is published publicly on GitHub under the MIT license and is intended for penetration testing, red teaming, and adversary emulation.
 
-> **Source:** https://github.com/shaddy43/BrowserSnatch
+> **Source:** https://git.shaddy43.com/shaddy43/BrowserSnatch
 
 ---
 
@@ -13,7 +13,7 @@ The tool is written almost entirely in C/C++ for speed and to minimize external 
 | Attribute | Detail |
 |-----------|--------|
 | Author | shaddy43 |
-| GitHub | https://github.com/shaddy43/BrowserSnatch |
+| Source | https://git.shaddy43.com/shaddy43/BrowserSnatch |
 | Language | C / C++ (~98.8% C, ~1.2% C++) |
 | Build environment | Visual Studio, ISO C++17 (`/std:c++17`) or higher; `nlohmann/json` via NuGet |
 | Target OS | Windows x86 / x64 |

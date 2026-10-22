@@ -1,7 +1,7 @@
 # BrowserSnatch - Detection & Threat Intelligence Wiki
 
 > A community detection knowledge base for **BrowserSnatch**, an open-source browser data extraction tool.
-> Source repository: **[shaddy43/BrowserSnatch](https://github.com/shaddy43/BrowserSnatch)**
+> Source repository: **[shaddy43/BrowserSnatch](https://git.shaddy43.com/shaddy43/BrowserSnatch)**
 
 ---
 

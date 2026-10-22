@@ -20,7 +20,7 @@ id: e1f2a3b4-c5d6-7890-abcd-ef1234567890
 status: stable
 description: Detects execution of the BrowserSnatch browser data extraction tool
 references:
-  - https://github.com/shaddy43/BrowserSnatch
+  - https://git.shaddy43.com/shaddy43/BrowserSnatch
 author: shaddy43
 date: 2026/07/15
 tags:
@@ -150,7 +150,7 @@ status: stable
 description: A file named NTUSER.dat in C:\Users\Public is never legitimate;
   characteristic of BrowserSnatch staging/collection behaviour
 references:
-  - https://github.com/shaddy43/BrowserSnatch
+  - https://git.shaddy43.com/shaddy43/BrowserSnatch
 author: shaddy43
 date: 2026/07/15
 tags:
@@ -184,7 +184,7 @@ description: >
   an 'Application\' subfolder (Chrome/Edge) or the versioned Application path
   (Brave); execution directly from the parent folder is anomalous and specific to BrowserSnatch.
 references:
-  - https://github.com/shaddy43/BrowserSnatch
+  - https://git.shaddy43.com/shaddy43/BrowserSnatch
   - https://attack.mitre.org/techniques/T1036/005/
 author: shaddy43
 date: 2026/07/17
